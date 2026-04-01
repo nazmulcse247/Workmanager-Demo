@@ -15,12 +15,11 @@ object WorkManagerHelper {
         val workRequest =
             PeriodicWorkRequestBuilder<LocationWorker>(
                 15, TimeUnit.MINUTES
+            ).setConstraints(
+                Constraints.Builder()
+                    .setRequiredNetworkType(NetworkType.CONNECTED)
+                    .build()
             )
-                .setConstraints(
-                    Constraints.Builder()
-                        .setRequiredNetworkType(NetworkType.CONNECTED)
-                        .build()
-                )
                 .build()
 
         WorkManager.getInstance(context)
